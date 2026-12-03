@@ -1,0 +1,59 @@
+# 每次 push 到 master，就自動檢查、建置，並更新 GitHub Pages 上的遊戲。
+# 第一次使用前：GitHub 專案的 Settings → Pages → Source 要選「GitHub Actions」。
+name: Deploy game to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 連續 push 時排隊部署，不中斷正在進行的部署
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-lab
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web-lab/package-lock.json
+      - run: npm ci
+      # 規則檢查有任何一條 FAIL 就停止，不會部署壞掉的版本
+      # （check-rules.mjs 有 FAIL 時仍回傳成功，所以要另外找 FAIL 字樣）
+      - name: Check game rules
+        shell: bash
+        run: |
+          npm run check | tee check.log
+          if grep -q '^  FAIL' check.log; then
+            echo "::error::npm run check 有 FAIL，停止部署"
+            exit 1
+          fi
+      # 網址是 https://ann53065-bit.github.io/-1203/，所以 base 要設成 /-1203/
+      - run: npm run build -- --base=/-1203/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web-lab/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
