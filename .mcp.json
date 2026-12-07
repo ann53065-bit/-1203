@@ -1,9 +1,16 @@
 {
-  "//": "專案層 MCP 設定。用 Claude Code 打開這個資料夾時會問你是否啟用；啟用後輸入 /mcp 應該看到 chrome-devtools。它讓 AI 能自己打開 http://localhost:5180、操作遊戲、讀 console、截圖。Windows 版：用 cmd /c 啟動 npx；-y 自動同意下載；版本固定為 1.14.0，讓每台電腦行為一致，要升級時改這裡的版本號；--prefer-offline：本機已下載過就直接用，不先連 npm 檢查，避免網路慢時超過 Claude Code 的 30 秒連線上限（CONNECT_TIMEOUT）。",
+  "//": "專案層 MCP 設定。用 Claude Code 打開這個資料夾時會問你是否啟用；啟用後輸入 /mcp 應該看到 chrome-devtools。它讓 AI 能自己打開 http://localhost:5180、操作遊戲、讀 console、截圖。Windows 版：用 cmd /c 啟動 npx；-y 自動同意下載；版本固定為 1.14.0，讓每台電腦行為一致，要升級時改這裡的版本號；--prefer-offline：本機已下載過就直接用，不先連 npm 檢查，避免網路慢時超過 Claude Code 的 30 秒連線上限（CONNECT_TIMEOUT）。memory：官方 @modelcontextprotocol/server-memory，讓 AI 有跨對話的知識圖譜記憶（只給 AI 用，遊戲本身仍不存檔）；記憶檔存在 ~/gyoza-wood-memory.jsonl（直接放使用者資料夾根目錄：伺服器不會自己建資料夾，放子資料夾會寫入失敗；不在專案內、不進 Git），不要存密碼或個資。",
   "mcpServers": {
     "chrome-devtools": {
       "command": "cmd",
       "args": ["/c", "npx", "-y", "--prefer-offline", "chrome-devtools-mcp@1.14.0"]
+    },
+    "memory": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "--prefer-offline", "@modelcontextprotocol/server-memory@2.2.1"],
+      "env": {
+        "MEMORY_FILE_PATH": "~/gyoza-wood-memory.jsonl"
+      }
     }
   }
 }
