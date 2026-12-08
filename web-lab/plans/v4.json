@@ -1,0 +1,11 @@
+{
+  "name": "v4：相對 v3 改 3 個設定（價格皆為建議售價）。1) 第 3 天空著的玉米格(0份)換成豆漿 18 份@25：窮學生 7 人嫌太貴、排球隊 11 人第二想吃豆漿；2) 第 5 天韭菜 6 份換成酸辣湯 21 份@35：韭菜讓 9 位怕韭菜 OL 不進門，韭菜只賣 6 份 420 元，下架後阿伯 9 人與工程師 12 人可買酸辣湯；3) 第 5 天玉米 19→28：OL 進門後會多 9 人買玉米",
+  "pack": "official",
+  "days": [
+    { "items": [ { "name": "招牌鍋貼", "qty": 10, "price": 70 }, { "name": "韭菜鍋貼", "qty": 6, "price": 70 }, { "name": "玉米鍋貼", "qty": 0, "price": 80 }, { "name": "紅茶", "qty": 10, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 10, "price": 70 }, { "name": "韭菜鍋貼", "qty": 5, "price": 70 }, { "name": "玉米鍋貼", "qty": 4, "price": 80 }, { "name": "紅茶", "qty": 10, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 22, "price": 70 }, { "name": "韭菜鍋貼", "qty": 5, "price": 70 }, { "name": "豆漿", "qty": 18, "price": 25 }, { "name": "紅茶", "qty": 10, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 12, "price": 70 }, { "name": "韭菜鍋貼", "qty": 5, "price": 70 }, { "name": "玉米鍋貼", "qty": 4, "price": 80 }, { "name": "紅茶", "qty": 10, "price": 25 } ], "promoCost": 0 },
+    { "items": [ { "name": "招牌鍋貼", "qty": 14, "price": 70 }, { "name": "酸辣湯", "qty": 21, "price": 35 }, { "name": "玉米鍋貼", "qty": 28, "price": 80 }, { "name": "紅茶", "qty": 10, "price": 25 } ], "promoCost": 0 }
+  ]
+}
